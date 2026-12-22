@@ -1,0 +1,22 @@
+# <type>(<optional scope>)<optional !>: <summary in imperative, max 72 chars>
+#
+# <body: what changed and why, as bullets>
+#
+# <footer: BREAKING CHANGE: <description> | Refs: #123>
+#
+# Types:
+#   feat     new feature (minor version bump)
+#   fix      bug fix (patch version bump)
+#   docs     documentation only
+#   style    formatting, no code change
+#   refactor code change that neither fixes a bug nor adds a feature
+#   perf     performance improvement
+#   test     add or fix tests
+#   build    build system or dependencies (pnpm, tsconfig, Dockerfile)
+#   ci       CI configuration (GitHub Actions)
+#   chore    other changes that don't touch src or tests
+#   revert   revert a previous commit
+#
+# "!" after type/scope or a "BREAKING CHANGE:" footer = major version bump.
+# Example: feat(i18n)!: drop legacy locale config
+# Lines starting with "#" are ignored by git.
