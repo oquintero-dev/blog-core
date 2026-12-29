@@ -1,0 +1,23 @@
+{
+  "name": "@octavio/blog-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./layouts/BaseLayout.astro": "./src/layouts/BaseLayout.astro"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "check": "astro check"
+  },
+  "peerDependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "catalog:",
+    "astro": "catalog:",
+    "typescript": "catalog:"
+  }
+}

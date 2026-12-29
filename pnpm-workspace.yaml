@@ -1,0 +1,10 @@
+packages:
+  - packages/*
+  - apps/*
+
+# Shared versions: each package.json refers to these with "catalog:".
+catalog:
+  '@astrojs/check': ^0.9.12
+  astro: ^7.5.0
+  # astro check and typescript-eslint do not support TypeScript 7 yet.
+  typescript: ~6.0.0

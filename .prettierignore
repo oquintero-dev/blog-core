@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+dist/
+.astro/
+coverage/
+
+# Hand-written prose
+*.md
