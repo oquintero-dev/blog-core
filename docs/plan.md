@@ -29,7 +29,7 @@ El plan construye una plataforma de blogs reutilizable en 6 fases: un repo con `
 
 ## Arquitectura y stack
 
-Todo sale del starter: el repo 1 contiene el core y el starter, y cada sitio real es un repo propio que consume `@octavio/blog-core` publicado en GitHub Packages.
+Todo sale del starter: el repo 1 contiene el core y el starter, y cada sitio real es un repo propio que consume `@oquintero-dev/blog-core` publicado en GitHub Packages.
 
 **Repos**
 
@@ -91,7 +91,7 @@ Objetivo: tener cuentas, herramientas y el repo vacío listos para que el agente
 - [ ] Crear cuenta de Cloudflare (Pages y R2 se usan después).
 - [ ] Crear el repo vacío `blog-core` en GitHub y clonarlo.
 - [ ] Generar un par de llaves SSH dedicado para servidores (`ssh-keygen -t ed25519 -C "vps"`), si no tienes uno.
-- [ ] Decidir el scope del paquete npm (`@octavio` o tu usuario de GitHub).
+- [ ] Decidir el scope del paquete npm: `@oquintero-dev`.
 
 **Agente**
 
@@ -139,7 +139,7 @@ Objetivo: el starter publicado en `*.pages.dev` con su primer post, consumiendo 
 
 **Paso 1.5: Publicación del paquete**
 
-- [ ] **Agente:** configurar Changesets y un workflow que publique `@octavio/blog-core` en GitHub Packages al hacer merge a `main`.
+- [ ] **Agente:** configurar Changesets y un workflow que publique `@oquintero-dev/blog-core` en GitHub Packages al hacer merge a `main`.
 - [ ] **Tú:** revisar los permisos del workflow (`packages: write`) y aprobar el primer release `0.1.0`.
 
 **Paso 1.6: Deploy del demo**
@@ -150,7 +150,7 @@ Objetivo: el starter publicado en `*.pages.dev` con su primer post, consumiendo 
 **Listo cuando**
 
 - [ ] El demo está en línea en `*.pages.dev` con tu primer post.
-- [ ] `@octavio/blog-core@0.1.0` aparece en GitHub Packages.
+- [ ] `@oquintero-dev/blog-core@0.1.0` aparece en GitHub Packages.
 - [ ] El CI corre en cada PR.
 
 ## Fase 2: VPS y primera feature dinámica

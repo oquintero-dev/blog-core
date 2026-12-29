@@ -1,6 +1,6 @@
 # Documentación de la plataforma de blogs
 
-Plataforma de blogs reutilizable: un paquete `@octavio/blog-core` y un `starter` desde el que se crean los sitios reales (el proyecto principal y el CV). El plan completo, con todos los pasos y responsables, está en [`plan.md`](./plan.md).
+Plataforma de blogs reutilizable: un paquete `@oquintero-dev/blog-core` y un `starter` desde el que se crean los sitios reales (el proyecto principal y el CV). El plan completo, con todos los pasos y responsables, está en [`plan.md`](./plan.md).
 
 ## Estructura de esta carpeta
 
@@ -12,7 +12,7 @@ Plataforma de blogs reutilizable: un paquete `@octavio/blog-core` y un `starter`
 
 ## Arquitectura en una línea
 
-Todo sale del starter: el repo `blog-core` contiene el core y el starter; cada sitio real es un repo propio que consume `@octavio/blog-core` desde GitHub Packages y se despliega en el mismo VPS detrás de Caddy.
+Todo sale del starter: el repo `blog-core` contiene el core y el starter; cada sitio real es un repo propio que consume `@oquintero-dev/blog-core` desde GitHub Packages y se despliega en el mismo VPS detrás de Caddy.
 
 | Repo | Contenido | Fase |
 | --- | --- | --- |
