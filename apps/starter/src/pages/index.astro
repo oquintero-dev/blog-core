@@ -1,10 +1,22 @@
 ---
-import BaseLayout from '@octavio/blog-core/layouts/BaseLayout.astro';
+import BaseLayout from '@oquintero-dev/blog-core/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import siteConfig from '../../site.config.ts';
+
+// Temporary page: the core will generate the real ones.
+const posts = await getCollection('posts');
 ---
 
-<BaseLayout title="Blog starter" lang="es">
+<BaseLayout title={siteConfig.name} lang={siteConfig.defaultLocale}>
   <main>
-    <h1>Blog starter</h1>
-    <p>Esta página usa un layout de blog-core.</p>
+    <h1>{siteConfig.name}</h1>
+    <p>{siteConfig.description[siteConfig.defaultLocale]}</p>
+    <ul>
+      {posts.map(({ id, data }) => (
+        <li>
+          {id}: {data.title} ({data.pubDate.toISOString().slice(0, 10)})
+        </li>
+      ))}
+    </ul>
   </main>
 </BaseLayout>

@@ -10,7 +10,7 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@octavio/blog-core": "workspace:*",
+    "@oquintero-dev/blog-core": "workspace:*",
     "astro": "catalog:"
   },
   "devDependencies": {

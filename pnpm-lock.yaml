@@ -227,7 +227,7 @@ importers:
 
   apps/starter:
     dependencies:
-      '@octavio/blog-core':
+      '@oquintero-dev/blog-core':
         specifier: workspace:*
         version: link:../../packages/blog-core
       astro:

@@ -1,9 +1,11 @@
 {
-  "name": "@octavio/blog-core",
+  "name": "@oquintero-dev/blog-core",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "exports": {
+    ".": "./src/index.ts",
+    "./content": "./src/content/index.ts",
     "./layouts/BaseLayout.astro": "./src/layouts/BaseLayout.astro"
   },
   "files": [
