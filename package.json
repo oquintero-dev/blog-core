@@ -11,6 +11,7 @@
     "build": "pnpm --filter starter build",
     "preview": "pnpm --filter starter preview",
     "check": "pnpm -r check",
+    "test": "pnpm -r test",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

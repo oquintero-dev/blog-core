@@ -15,7 +15,9 @@
     "src"
   ],
   "scripts": {
-    "check": "astro check"
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
@@ -36,6 +38,7 @@
     "astro": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "^5.1.0"
   }
 }
