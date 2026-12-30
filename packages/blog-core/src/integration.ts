@@ -1,8 +1,10 @@
+import { isSatteriProcessor } from '@astrojs/markdown-satteri';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import type { BlogConfig } from './config/types.ts';
 import type { Locale } from './i18n/locales.ts';
+import { youtubeEmbeds } from './markdown/youtube.ts';
 import { localizedPath } from './routing/paths.ts';
 
 const CONFIG_MODULE = 'virtual:blog-core/config';
@@ -23,7 +25,13 @@ export function blogCore<L extends Locale>(config: BlogConfig<L>): AstroIntegrat
   return {
     name: '@oquintero-dev/blog-core',
     hooks: {
-      'astro:config:setup': ({ injectRoute, updateConfig, addWatchFile, config: astroConfig }) => {
+      'astro:config:setup': ({
+        injectRoute,
+        updateConfig,
+        addWatchFile,
+        config: astroConfig,
+        logger,
+      }) => {
         if (!astroConfig.site) {
           throw new Error(
             '[blog-core] Set `site` in astro.config.ts to the public URL of the blog: RSS, sitemap and canonical links need it',
@@ -35,6 +43,14 @@ export function blogCore<L extends Locale>(config: BlogConfig<L>): AstroIntegrat
 
         for (const [pattern, file] of Object.entries(routes)) {
           injectRoute({ pattern, entrypoint: `@oquintero-dev/blog-core/routes/${file}` });
+        }
+
+        // Added to the site's processor instead of replacing it, to keep the site's own plugins.
+        const { processor } = astroConfig.markdown;
+        if (isSatteriProcessor(processor)) {
+          processor.options.mdastPlugins.push(youtubeEmbeds);
+        } else {
+          logger.warn('YouTube links are only turned into players with the satteri() processor');
         }
 
         updateConfig({

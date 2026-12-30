@@ -150,6 +150,22 @@ posts/es/guia-de-markdown/
 
 El texto entre corchetes describe la imagen a quien no puede verla. El sitio optimiza el archivo por ti.
 
+## Videos de YouTube
+
+Pega la dirección del video sola en una línea, con una línea en blanco antes y después:
+
+```md
+El primer video que se subió a YouTube:
+
+https://www.youtube.com/watch?v=jNQXAC9IVRw
+```
+
+El primer video que se subió a YouTube:
+
+https://www.youtube.com/watch?v=jNQXAC9IVRw
+
+Para que empiece en otro momento, agrega el tiempo al final: `&t=1m30s`. Si solo quieres un enlace, escríbelo con texto: `[Ver el video](https://www.youtube.com/watch?v=jNQXAC9IVRw)`.
+
 ## Tablas
 
 ```md

@@ -150,6 +150,22 @@ posts/en/markdown-guide/
 
 The text in brackets describes the image to people who cannot see it. The site optimizes the file for you.
 
+## YouTube videos
+
+Paste the address of the video on a line of its own, with a blank line before and after:
+
+```md
+The first video ever uploaded to YouTube:
+
+https://www.youtube.com/watch?v=jNQXAC9IVRw
+```
+
+The first video ever uploaded to YouTube:
+
+https://www.youtube.com/watch?v=jNQXAC9IVRw
+
+To start at another moment, add the time at the end: `&t=1m30s`. If you only want a link, write it with text: `[Watch the video](https://www.youtube.com/watch?v=jNQXAC9IVRw)`.
+
 ## Tables
 
 ```md
