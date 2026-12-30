@@ -2,6 +2,7 @@
 import type { Alternates } from '../i18n/alternates.ts';
 import type { LocalizedSite } from '../i18n/localize-site.ts';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.tsx';
 
 interface Props {
   site: LocalizedSite;
@@ -30,7 +31,10 @@ const currentPath = Astro.url.pathname;
       </ul>
     </nav>
   )}
-  <LanguageSwitcher site={site} alternates={alternates} />
+  <div class="tools">
+    <LanguageSwitcher site={site} alternates={alternates} />
+    <ThemeToggle label={site.text.darkMode} client:idle />
+  </div>
 </header>
 
 <style>
@@ -50,6 +54,12 @@ const currentPath = Astro.url.pathname;
     color: var(--blog-color-text);
     font-weight: 700;
     text-decoration: none;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   ul {

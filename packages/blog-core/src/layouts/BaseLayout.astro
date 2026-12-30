@@ -3,6 +3,7 @@ import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Seo, { type ArticleMetadata, type SocialImage } from '../components/Seo.astro';
+import ThemeStyles from '../components/ThemeStyles.astro';
 import type { Alternates } from '../i18n/alternates.ts';
 import type { LocalizedSite } from '../i18n/localize-site.ts';
 
@@ -31,10 +32,6 @@ const {
   image,
   noindex = false,
 } = Astro.props;
-
-const themeVariables = Object.entries(site.colors)
-  .map(([name, value]) => `--blog-color-${name}: ${value};`)
-  .join(' ');
 ---
 
 <!doctype html>
@@ -52,7 +49,7 @@ const themeVariables = Object.entries(site.colors)
       image={image}
       noindex={noindex}
     />
-    <style is:inline set:html={`:root { ${themeVariables} }`}></style>
+    <ThemeStyles colors={site.colors} darkColors={site.darkColors} />
     <Analytics analytics={site.analytics} />
   </head>
   <body>
@@ -97,6 +94,15 @@ const themeVariables = Object.entries(site.colors)
   img {
     max-width: 100%;
     height: auto;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    padding: 0.25rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
   }
 
   pre {

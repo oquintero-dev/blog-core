@@ -25,6 +25,7 @@ export interface LocalizedSite {
   social: readonly SocialLink[];
   logo: Logo | undefined;
   colors: ThemeColors;
+  darkColors: ThemeColors;
   analytics: AnalyticsConfig;
   text: UiText;
 }
@@ -53,6 +54,7 @@ export function localizeSite<L extends Locale>(
     social: config.social,
     logo: config.logo,
     colors: config.colors,
+    darkColors: config.darkColors,
     analytics: config.analytics,
     text: config.uiText[locale],
   };

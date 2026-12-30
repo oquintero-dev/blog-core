@@ -13,6 +13,7 @@ export interface UiText {
   previousPage: string;
   nextPage: string;
   changeLanguage: string;
+  darkMode: string;
   skipToContent: string;
   notFoundTitle: string;
   notFoundMessage: string;
@@ -32,6 +33,7 @@ export const defaultUiText: Record<Locale, UiText> = {
     previousPage: 'Página anterior',
     nextPage: 'Página siguiente',
     changeLanguage: 'Cambiar idioma',
+    darkMode: 'Modo oscuro',
     skipToContent: 'Saltar al contenido',
     notFoundTitle: 'Página no encontrada',
     notFoundMessage: 'La página que buscas no existe o cambió de dirección.',
@@ -49,6 +51,7 @@ export const defaultUiText: Record<Locale, UiText> = {
     previousPage: 'Previous page',
     nextPage: 'Next page',
     changeLanguage: 'Change language',
+    darkMode: 'Dark mode',
     skipToContent: 'Skip to content',
     notFoundTitle: 'Page not found',
     notFoundMessage: 'The page you are looking for does not exist or has moved.',

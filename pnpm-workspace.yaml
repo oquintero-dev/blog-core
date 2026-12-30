@@ -5,6 +5,11 @@ packages:
 # Shared versions: each package.json refers to these with "catalog:".
 catalog:
   '@astrojs/check': ^0.9.12
+  '@astrojs/react': ^7.1.0
+  '@types/react': ^19.3.0
+  '@types/react-dom': ^19.3.0
   astro: ^7.5.0
+  react: ^19.3.0
+  react-dom: ^19.3.0
   # astro check and typescript-eslint do not support TypeScript 7 yet.
   typescript: ~6.0.0

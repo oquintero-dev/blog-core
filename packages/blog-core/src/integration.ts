@@ -1,3 +1,4 @@
+import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import type { BlogConfig } from './config/types.ts';
@@ -37,7 +38,7 @@ export function blogCore<L extends Locale>(config: BlogConfig<L>): AstroIntegrat
         }
 
         updateConfig({
-          integrations: [sitemapByLocale(config.locales)],
+          integrations: [react(), sitemapByLocale(config.locales)],
           redirects: { '/': localizedPath(config.defaultLocale, '/') },
           vite: { plugins: [configModule(config)] },
         });

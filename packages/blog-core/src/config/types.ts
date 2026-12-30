@@ -52,7 +52,10 @@ export interface BlogConfigInput<L extends Locale> {
   navigation?: readonly NavigationItem<NoInfer<L>>[];
   social?: readonly SocialLink[];
   logo?: Logo;
+  /** Colors of the light theme. */
   colors?: Partial<ThemeColors>;
+  /** Colors of the dark theme. They are not derived from `colors`. */
+  darkColors?: Partial<ThemeColors>;
   /** Default: no analytics. */
   analytics?: AnalyticsConfig;
   /** Overrides for the interface texts of the core. */
@@ -71,6 +74,7 @@ export interface BlogConfig<L extends Locale = Locale> {
   social: readonly SocialLink[];
   logo: Logo | undefined;
   colors: ThemeColors;
+  darkColors: ThemeColors;
   analytics: AnalyticsConfig;
   uiText: Record<L, UiText>;
 }

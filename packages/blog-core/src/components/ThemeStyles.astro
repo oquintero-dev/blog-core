@@ -1,0 +1,33 @@
+---
+import type { ThemeColors } from '../config/types.ts';
+import { THEME_STORAGE_KEY } from '../theme/theme.ts';
+
+interface Props {
+  colors: ThemeColors;
+  darkColors: ThemeColors;
+}
+
+const { colors, darkColors } = Astro.props;
+
+// light-dark() picks a color according to color-scheme.
+const variables = (Object.keys(colors) as (keyof ThemeColors)[])
+  .map((name) => `--blog-color-${name}: light-dark(${colors[name]}, ${darkColors[name]});`)
+  .join(' ');
+
+const css = `
+  :root { color-scheme: light dark; ${variables} }
+  :root[data-theme='light'] { color-scheme: light; }
+  :root[data-theme='dark'] { color-scheme: dark; }
+`;
+---
+
+<style is:inline set:html={css}></style>
+{/* Inline and in the head: it must run before the first paint, or the page would flash. */}
+<script is:inline define:vars={{ THEME_STORAGE_KEY }}>
+  try {
+    const theme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  } catch {
+    // Storage can be blocked: follow the system preference.
+  }
+</script>

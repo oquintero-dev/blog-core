@@ -9,6 +9,13 @@ const defaultColors: ThemeColors = {
   accent: '#1d4ed8',
 };
 
+const defaultDarkColors: ThemeColors = {
+  background: '#111827',
+  text: '#e5e7eb',
+  muted: '#9ca3af',
+  accent: '#93c5fd',
+};
+
 /**
  * Applies the defaults to a site's configuration.
  *
@@ -45,6 +52,7 @@ export function defineBlogConfig<const L extends Locale>(input: BlogConfigInput<
     social: input.social ?? [],
     logo: input.logo,
     colors: { ...defaultColors, ...input.colors },
+    darkColors: { ...defaultDarkColors, ...input.darkColors },
     analytics: input.analytics ?? { provider: 'none' },
     uiText,
   };
