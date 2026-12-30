@@ -1,3 +1,4 @@
+import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import type { BlogConfig } from './config/types.ts';
 import type { Locale } from './i18n/locales.ts';
@@ -11,6 +12,8 @@ const routes = {
   '/[locale]/posts/[slug]': 'post.astro',
   '/[locale]/tags': 'tag-list.astro',
   '/[locale]/tags/[tag]/[...page]': 'tag.astro',
+  '/[locale]/rss.xml': 'rss.xml.ts',
+  '/robots.txt': 'robots.txt.ts',
   '/404': 'not-found.astro',
 };
 
@@ -20,6 +23,12 @@ export function blogCore<L extends Locale>(config: BlogConfig<L>): AstroIntegrat
     name: '@oquintero-dev/blog-core',
     hooks: {
       'astro:config:setup': ({ injectRoute, updateConfig, addWatchFile, config: astroConfig }) => {
+        if (!astroConfig.site) {
+          throw new Error(
+            '[blog-core] Set `site` in astro.config.ts to the public URL of the blog: RSS, sitemap and canonical links need it',
+          );
+        }
+
         // Restart the dev server when the site's configuration changes.
         addWatchFile(new URL('site.config.ts', astroConfig.root));
 
@@ -28,12 +37,26 @@ export function blogCore<L extends Locale>(config: BlogConfig<L>): AstroIntegrat
         }
 
         updateConfig({
+          integrations: [sitemapByLocale(config.locales)],
           redirects: { '/': localizedPath(config.defaultLocale, '/') },
           vite: { plugins: [configModule(config)] },
         });
       },
     },
   };
+}
+
+/** One sitemap file per language: sitemap-es-0.xml, sitemap-en-0.xml. */
+function sitemapByLocale(locales: readonly Locale[]) {
+  return sitemap({
+    chunks: Object.fromEntries(
+      locales.map((locale) => [
+        locale,
+        (item) =>
+          new URL(item.url).pathname.startsWith(localizedPath(locale, '/')) ? item : undefined,
+      ]),
+    ),
+  });
 }
 
 /** Lets the pages of the core import the site's configuration. */

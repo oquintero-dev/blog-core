@@ -17,6 +17,10 @@
   "scripts": {
     "check": "astro check"
   },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.0",
+    "@astrojs/sitemap": "^3.7.0"
+  },
   "peerDependencies": {
     "astro": "^7.5.0"
   },

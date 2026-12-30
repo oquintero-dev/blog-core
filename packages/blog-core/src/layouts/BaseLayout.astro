@@ -1,6 +1,8 @@
 ---
+import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Seo, { type ArticleMetadata, type SocialImage } from '../components/Seo.astro';
 import type { Alternates } from '../i18n/alternates.ts';
 import type { LocalizedSite } from '../i18n/localize-site.ts';
 
@@ -12,9 +14,23 @@ interface Props {
   description?: string;
   /** This same page in the other languages. */
   alternates?: Alternates;
+  /** Only for posts. */
+  article?: ArticleMetadata;
+  /** Preview image when the page is shared. */
+  image?: SocialImage | undefined;
+  /** Keeps the page out of search engines. */
+  noindex?: boolean;
 }
 
-const { site, title, description = site.description, alternates = {} } = Astro.props;
+const {
+  site,
+  title,
+  description = site.description,
+  alternates = {},
+  article,
+  image,
+  noindex = false,
+} = Astro.props;
 
 const themeVariables = Object.entries(site.colors)
   .map(([name, value]) => `--blog-color-${name}: ${value};`)
@@ -27,8 +43,17 @@ const themeVariables = Object.entries(site.colors)
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · ${site.name}` : site.name}</title>
-    <meta name="description" content={description} />
+    <Seo
+      site={site}
+      title={title ?? site.name}
+      description={description}
+      alternates={alternates}
+      article={article}
+      image={image}
+      noindex={noindex}
+    />
     <style is:inline set:html={`:root { ${themeVariables} }`}></style>
+    <Analytics analytics={site.analytics} />
   </head>
   <body>
     <a class="skip-link" href="#content">

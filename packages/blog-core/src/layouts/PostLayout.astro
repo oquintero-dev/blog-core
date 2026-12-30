@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import TagList from '../components/TagList.astro';
 import type { PostData } from '../content/post-schema.ts';
 import { formatDate } from '../i18n/format-date.ts';
@@ -15,9 +15,22 @@ interface Props {
 }
 
 const { site, post, alternates = {} } = Astro.props;
+const { cover } = post;
+
+// JPG because some apps do not preview other formats.
+const coverPreview =
+  cover &&
+  (await getImage({ src: cover.src, width: Math.min(cover.src.width, 1200), format: 'jpg' }));
 ---
 
-<BaseLayout site={site} title={post.title} description={post.description} alternates={alternates}>
+<BaseLayout
+  site={site}
+  title={post.title}
+  description={post.description}
+  alternates={alternates}
+  article={{ publishedDate: post.pubDate, updatedDate: post.updatedDate, tags: post.tags }}
+  image={cover && coverPreview && { src: coverPreview.src, alt: cover.alt }}
+>
   <article>
     <header>
       <h1>{post.title}</h1>
@@ -36,7 +49,7 @@ const { site, post, alternates = {} } = Astro.props;
       </p>
       <TagList site={site} tags={post.tags} />
     </header>
-    {post.cover && <Image src={post.cover.src} alt={post.cover.alt} priority />}
+    {cover && <Image src={cover.src} alt={cover.alt} priority />}
     <slot />
   </article>
 </BaseLayout>

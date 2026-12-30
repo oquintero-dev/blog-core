@@ -11,6 +11,8 @@ export const postPath = (locale: Locale, slug: string) => localizedPath(locale, 
 export const tagPath = (locale: Locale, tag: string) =>
   localizedPath(locale, `/tags/${slugify(tag)}`);
 
+export const feedPath = (locale: Locale) => `/${locale}/rss.xml`;
+
 /** "Programación en C++" -> "programacion-en-cplusplus". */
 export function slugify(text: string): string {
   return text

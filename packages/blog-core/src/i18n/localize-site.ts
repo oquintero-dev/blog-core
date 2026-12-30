@@ -1,5 +1,12 @@
-import type { Author, BlogConfig, Logo, SocialLink, ThemeColors } from '../config/types.ts';
-import { localizedPath } from '../routing/paths.ts';
+import type {
+  AnalyticsConfig,
+  Author,
+  BlogConfig,
+  Logo,
+  SocialLink,
+  ThemeColors,
+} from '../config/types.ts';
+import { feedPath, localizedPath } from '../routing/paths.ts';
 import { localeNames, type Locale } from './locales.ts';
 import type { UiText } from './ui-text.ts';
 
@@ -9,13 +16,16 @@ export interface LocalizedSite {
   name: string;
   description: string;
   author: Author;
+  defaultLocale: Locale;
   homeHref: string;
+  feedHref: string;
   /** Every language of the site, including the current one. */
   languages: readonly { locale: Locale; name: string; homeHref: string }[];
   navigation: readonly { label: string; href: string }[];
   social: readonly SocialLink[];
   logo: Logo | undefined;
   colors: ThemeColors;
+  analytics: AnalyticsConfig;
   text: UiText;
 }
 
@@ -28,7 +38,9 @@ export function localizeSite<L extends Locale>(
     name: config.name,
     description: config.description[locale],
     author: config.author,
+    defaultLocale: config.defaultLocale,
     homeHref: localizedPath(locale, '/'),
+    feedHref: feedPath(locale),
     languages: config.locales.map((language) => ({
       locale: language,
       name: localeNames[language],
@@ -41,6 +53,7 @@ export function localizeSite<L extends Locale>(
     social: config.social,
     logo: config.logo,
     colors: config.colors,
+    analytics: config.analytics,
     text: config.uiText[locale],
   };
 }

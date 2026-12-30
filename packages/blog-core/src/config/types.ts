@@ -36,6 +36,7 @@ export type AnalyticsConfig =
   | { provider: 'none' }
   | { provider: 'cloudflare'; token: string }
   | { provider: 'umami'; scriptUrl: string; websiteId: string }
+  /** Sets cookies: many countries require asking the visitor for consent first. */
   | { provider: 'google'; measurementId: string };
 
 /** What a site writes in its site.config.ts. */

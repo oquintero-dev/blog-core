@@ -1,0 +1,42 @@
+---
+import type { AnalyticsConfig } from '../config/types.ts';
+
+interface Props {
+  analytics: AnalyticsConfig;
+}
+
+// Visits to the dev server are not counted.
+const analytics: AnalyticsConfig = import.meta.env.PROD
+  ? Astro.props.analytics
+  : { provider: 'none' };
+---
+
+{analytics.provider === 'cloudflare' && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: analytics.token })}
+  />
+)}
+{analytics.provider === 'umami' && (
+  <script is:inline defer src={analytics.scriptUrl} data-website-id={analytics.websiteId} />
+)}
+{analytics.provider === 'google' && (
+  <>
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${analytics.measurementId}`}
+    />
+    <script is:inline define:vars={{ measurementId: analytics.measurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        // eslint-disable-next-line prefer-rest-params -- gtag needs the arguments object
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId);
+    </script>
+  </>
+)}

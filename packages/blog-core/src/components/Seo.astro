@@ -1,0 +1,70 @@
+---
+import type { Alternates } from '../i18n/alternates.ts';
+import type { Locale } from '../i18n/locales.ts';
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+
+export interface ArticleMetadata {
+  publishedDate: Date;
+  updatedDate: Date | undefined;
+  tags: readonly string[];
+}
+
+export interface SocialImage {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  site: LocalizedSite;
+  title: string;
+  description: string;
+  alternates: Alternates;
+  article: ArticleMetadata | undefined;
+  image: SocialImage | undefined;
+  noindex: boolean;
+}
+
+const { site, title, description, alternates, article, image, noindex } = Astro.props;
+
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+
+const translations = Object.entries(alternates) as [Locale, string][];
+const defaultHref = alternates[site.defaultLocale];
+---
+
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+{translations.length > 1 && (
+  <>
+    {translations.map(([locale, href]) => (
+      <link rel="alternate" hreflang={locale} href={absolute(href)} />
+    ))}
+    {defaultHref && <link rel="alternate" hreflang="x-default" href={absolute(defaultHref)} />}
+  </>
+)}
+<link rel="alternate" type="application/rss+xml" title={site.name} href={site.feedHref} />
+
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+{!noindex && <meta property="og:url" content={canonical} />}
+{article && (
+  <>
+    <meta property="article:published_time" content={article.publishedDate.toISOString()} />
+    {article.updatedDate && (
+      <meta property="article:modified_time" content={article.updatedDate.toISOString()} />
+    )}
+    {article.tags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
+  </>
+)}
+{image && (
+  <>
+    <meta property="og:image" content={absolute(image.src)} />
+    <meta property="og:image:alt" content={image.alt} />
+  </>
+)}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
