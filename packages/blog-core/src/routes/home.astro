@@ -1,0 +1,29 @@
+---
+import config from 'virtual:blog-core/config';
+import PostList from '../components/PostList.astro';
+import { getPostsIn } from '../content/posts.ts';
+import { alternatesFor } from '../i18n/alternates.ts';
+import { localizeSite } from '../i18n/localize-site.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizedPath } from '../routing/paths.ts';
+
+export const getStaticPaths = () =>
+  config.locales.map((locale) => ({ params: { locale }, props: { locale } }));
+
+const { locale } = Astro.props;
+const site = localizeSite(config, locale);
+const posts = await getPostsIn(locale);
+const latest = posts.slice(0, config.postsPerPage);
+---
+
+<BaseLayout site={site} alternates={alternatesFor(config.locales, '/')}>
+  <h1>{site.name}</h1>
+  <p>{site.description}</p>
+  <h2>{site.text.latestPosts}</h2>
+  <PostList site={site} posts={latest} />
+  {posts.length > latest.length && (
+    <p>
+      <a href={localizedPath(locale, '/posts')}>{site.text.allPosts} →</a>
+    </p>
+  )}
+</BaseLayout>

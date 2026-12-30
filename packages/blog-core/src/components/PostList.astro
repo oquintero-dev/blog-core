@@ -1,0 +1,17 @@
+---
+import type { Post } from '../content/post-index.ts';
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  site: LocalizedSite;
+  posts: readonly Post[];
+}
+
+const { site, posts } = Astro.props;
+---
+
+{posts.map((post) => (
+  <PostCard site={site} post={post.data} href={post.href} />
+))}
+{posts.length === 0 && <p>{site.text.noPosts}</p>}

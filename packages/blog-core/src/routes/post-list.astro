@@ -1,0 +1,32 @@
+---
+import type { GetStaticPathsOptions } from 'astro';
+import config from 'virtual:blog-core/config';
+import Pagination from '../components/Pagination.astro';
+import PostList from '../components/PostList.astro';
+import { getPostsIn } from '../content/posts.ts';
+import { alternatesFor } from '../i18n/alternates.ts';
+import { localizeSite } from '../i18n/localize-site.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const paths = config.locales.map(async (locale) =>
+    paginate(await getPostsIn(locale), {
+      params: { locale },
+      props: { locale },
+      pageSize: config.postsPerPage,
+    }),
+  );
+  return (await Promise.all(paths)).flat();
+}
+
+const { locale, page } = Astro.props;
+const site = localizeSite(config, locale);
+// Page 2 in one language has other posts than page 2 in another.
+const alternates = page.currentPage === 1 ? alternatesFor(config.locales, '/posts') : {};
+---
+
+<BaseLayout site={site} title={site.text.allPosts} alternates={alternates}>
+  <h1>{site.text.allPosts}</h1>
+  <PostList site={site} posts={page.data} />
+  <Pagination site={site} page={page} />
+</BaseLayout>

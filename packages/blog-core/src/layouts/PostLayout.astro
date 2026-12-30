@@ -3,18 +3,21 @@ import { Image } from 'astro:assets';
 import TagList from '../components/TagList.astro';
 import type { PostData } from '../content/post-schema.ts';
 import { formatDate } from '../i18n/format-date.ts';
+import type { Alternates } from '../i18n/alternates.ts';
 import type { LocalizedSite } from '../i18n/localize-site.ts';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   site: LocalizedSite;
   post: PostData;
+  /** The translations of this post. */
+  alternates?: Alternates;
 }
 
-const { site, post } = Astro.props;
+const { site, post, alternates = {} } = Astro.props;
 ---
 
-<BaseLayout site={site} title={post.title} description={post.description}>
+<BaseLayout site={site} title={post.title} description={post.description} alternates={alternates}>
   <article>
     <header>
       <h1>{post.title}</h1>

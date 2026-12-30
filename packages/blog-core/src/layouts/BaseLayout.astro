@@ -1,6 +1,7 @@
 ---
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import type { Alternates } from '../i18n/alternates.ts';
 import type { LocalizedSite } from '../i18n/localize-site.ts';
 
 interface Props {
@@ -9,9 +10,11 @@ interface Props {
   title?: string;
   /** Default: the site description. */
   description?: string;
+  /** This same page in the other languages. */
+  alternates?: Alternates;
 }
 
-const { site, title, description = site.description } = Astro.props;
+const { site, title, description = site.description, alternates = {} } = Astro.props;
 
 const themeVariables = Object.entries(site.colors)
   .map(([name, value]) => `--blog-color-${name}: ${value};`)
@@ -31,7 +34,7 @@ const themeVariables = Object.entries(site.colors)
     <a class="skip-link" href="#content">
       {site.text.skipToContent}
     </a>
-    <Header site={site} />
+    <Header site={site} alternates={alternates} />
     <main id="content">
       <slot />
     </main>

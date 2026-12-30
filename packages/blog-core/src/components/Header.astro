@@ -1,11 +1,14 @@
 ---
+import type { Alternates } from '../i18n/alternates.ts';
 import type { LocalizedSite } from '../i18n/localize-site.ts';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
   site: LocalizedSite;
+  alternates?: Alternates;
 }
 
-const { site } = Astro.props;
+const { site, alternates = {} } = Astro.props;
 const currentPath = Astro.url.pathname;
 ---
 
@@ -27,6 +30,7 @@ const currentPath = Astro.url.pathname;
       </ul>
     </nav>
   )}
+  <LanguageSwitcher site={site} alternates={alternates} />
 </header>
 
 <style>

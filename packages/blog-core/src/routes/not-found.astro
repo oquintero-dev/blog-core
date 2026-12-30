@@ -1,0 +1,20 @@
+---
+import config from 'virtual:blog-core/config';
+import { localizeSite } from '../i18n/localize-site.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// A static host serves this one page for every unknown address, so it speaks all the languages.
+const sites = config.locales.map((locale) => localizeSite(config, locale));
+const defaultSite = localizeSite(config, config.defaultLocale);
+---
+
+<BaseLayout site={defaultSite} title={defaultSite.text.notFoundTitle}>
+  <h1>404</h1>
+  {sites.map(({ locale, homeHref, text }) => (
+    <section lang={locale}>
+      <h2>{text.notFoundTitle}</h2>
+      <p>{text.notFoundMessage}</p>
+      <a href={homeHref}>{text.backToHome}</a>
+    </section>
+  ))}
+</BaseLayout>

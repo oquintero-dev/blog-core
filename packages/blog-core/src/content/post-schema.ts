@@ -15,6 +15,8 @@ export const createPostSchema = ({ image }: SchemaContext) =>
     pubDate: frontmatterDate,
     updatedDate: frontmatterDate.optional(),
     tags: z.array(z.string().min(1)).default([]),
+    /** Links the translations of a post: the same value in each language. */
+    translationKey: z.string().min(1).optional(),
     draft: z.boolean().default(false),
     cover: z.strictObject({ src: image(), alt: z.string() }).optional(),
   });

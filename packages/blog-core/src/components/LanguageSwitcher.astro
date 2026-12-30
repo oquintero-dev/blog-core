@@ -1,0 +1,44 @@
+---
+import type { Alternates } from '../i18n/alternates.ts';
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+
+interface Props {
+  site: LocalizedSite;
+  alternates: Alternates;
+}
+
+const { site, alternates } = Astro.props;
+---
+
+{site.languages.length > 1 && (
+  <nav aria-label={site.text.changeLanguage}>
+    <ul>
+      {site.languages.map(({ locale, name, homeHref }) => (
+        <li>
+          {locale === site.locale ? (
+            <span aria-current="true">{name}</span>
+          ) : (
+            <a href={alternates[locale] ?? homeHref} lang={locale} hreflang={locale}>
+              {name}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  ul {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    list-style: none;
+  }
+
+  span {
+    color: var(--blog-color-muted);
+  }
+</style>

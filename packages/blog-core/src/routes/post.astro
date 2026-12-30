@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import config from 'virtual:blog-core/config';
+import { getPosts } from '../content/posts.ts';
+import { localizeSite } from '../i18n/localize-site.ts';
+import PostLayout from '../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { locale: post.locale, slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+---
+
+<PostLayout site={localizeSite(config, post.locale)} post={post.data} alternates={post.alternates}>
+  <Content />
+</PostLayout>

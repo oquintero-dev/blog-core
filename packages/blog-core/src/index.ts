@@ -7,6 +7,7 @@ export type {
   SocialLink,
   ThemeColors,
 } from './config/types.ts';
+export type { Alternates } from './i18n/alternates.ts';
 export { localizeSite, type LocalizedSite } from './i18n/localize-site.ts';
 export type { Locale } from './i18n/locales.ts';
 export type { UiText } from './i18n/ui-text.ts';

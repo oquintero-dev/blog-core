@@ -1,0 +1,26 @@
+---
+import config from 'virtual:blog-core/config';
+import { getTagsIn } from '../content/posts.ts';
+import { alternatesFor } from '../i18n/alternates.ts';
+import { localizeSite } from '../i18n/localize-site.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { tagPath } from '../routing/paths.ts';
+
+export const getStaticPaths = () =>
+  config.locales.map((locale) => ({ params: { locale }, props: { locale } }));
+
+const { locale } = Astro.props;
+const site = localizeSite(config, locale);
+const tags = await getTagsIn(locale);
+---
+
+<BaseLayout site={site} title={site.text.tags} alternates={alternatesFor(config.locales, '/tags')}>
+  <h1>{site.text.tags}</h1>
+  <ul>
+    {tags.map(({ label, posts }) => (
+      <li>
+        <a href={tagPath(locale, label)}>{label}</a> ({posts.length})
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
