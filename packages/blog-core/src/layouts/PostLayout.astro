@@ -50,7 +50,9 @@ const coverPreview =
       <TagList site={site} tags={post.tags} />
     </header>
     {cover && <Image src={cover.src} alt={cover.alt} priority />}
-    <slot />
+    <div class="prose">
+      <slot />
+    </div>
   </article>
 </BaseLayout>
 
@@ -66,5 +68,82 @@ const coverPreview =
   p {
     margin: 0.5rem 0 0;
     color: var(--blog-color-muted);
+  }
+
+  /* The Markdown is rendered outside this component, so its elements need :global(). */
+  .prose {
+    --prose-border: color-mix(in srgb, var(--blog-color-text) 20%, transparent);
+    --prose-surface: color-mix(in srgb, var(--blog-color-text) 8%, transparent);
+    overflow-wrap: break-word;
+  }
+
+  .prose :global(:is(h2, h3, h4)) {
+    margin-top: 2em;
+  }
+
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding-inline-start: 1rem;
+    border-inline-start: 4px solid var(--blog-color-accent);
+    color: var(--blog-color-muted);
+  }
+
+  .prose :global(:not(pre) > code) {
+    padding: 0.15em 0.35em;
+    border-radius: 0.25rem;
+    background: var(--prose-surface);
+    font-size: 0.9em;
+  }
+
+  .prose :global(pre) {
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  .prose :global(:is(th, td)) {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--prose-border);
+  }
+
+  .prose :global(th) {
+    background: var(--prose-surface);
+  }
+
+  .prose :global(hr) {
+    margin-block: 2rem;
+    border: 0;
+    border-top: 1px solid var(--prose-border);
+  }
+
+  .prose :global(.contains-task-list) {
+    padding-inline-start: 0.25rem;
+    list-style: none;
+  }
+
+  .prose :global(summary) {
+    cursor: pointer;
+  }
+
+  .prose :global(.footnotes) {
+    margin-top: 3rem;
+    border-top: 1px solid var(--prose-border);
+    font-size: 0.9rem;
+  }
+
+  /* Heading that Markdown adds before the footnotes, for screen readers only. */
+  .prose :global(.sr-only) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 </style>
