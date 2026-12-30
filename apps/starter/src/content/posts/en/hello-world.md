@@ -1,9 +1,11 @@
 ---
 title: Hello, world
-description: Sample post to try out the post schema.
-pubDate: 2026-12-29
+description: What this demo blog is and what you can see in it.
+pubDate: 2026-12-26
 tags: [demo]
 translationKey: hello-world
 ---
 
-This post checks that the starter reads content with the blog-core schema.
+This is the demo blog for blog-core, a package to create blogs in Spanish and English. Everything you see comes from a configuration file and a folder of Markdown files.
+
+To start writing, read the [Markdown guide](/en/posts/markdown-guide/).

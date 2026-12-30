@@ -6,10 +6,17 @@ export default defineBlogConfig({
     es: 'Blog de demostración de blog-core.',
     en: 'Demo blog for blog-core.',
   },
-  postsPerPage: 1,
   author: { name: 'Octavio Quintero' },
   locales: ['es', 'en'],
   defaultLocale: 'es',
+  logo: { src: '/logo.svg', alt: '' },
+  colors: { accent: '#0f766e' },
+  darkColors: { accent: '#5eead4' },
+  analytics: { provider: 'none' },
+  uiText: {
+    es: { latestPosts: 'Lo más reciente' },
+    en: { latestPosts: 'Fresh posts' },
+  },
   navigation: [
     { label: { es: 'Posts', en: 'Posts' }, path: '/posts' },
     { label: { es: 'Etiquetas', en: 'Tags' }, path: '/tags' },
