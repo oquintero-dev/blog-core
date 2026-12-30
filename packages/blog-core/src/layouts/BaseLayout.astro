@@ -1,20 +1,85 @@
 ---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+
 interface Props {
-  title: string;
-  lang: string;
+  site: LocalizedSite;
+  /** Page title. Without it, the page is titled with the site name. */
+  title?: string;
+  /** Default: the site description. */
+  description?: string;
 }
 
-const { title, lang } = Astro.props;
+const { site, title, description = site.description } = Astro.props;
+
+const themeVariables = Object.entries(site.colors)
+  .map(([name, value]) => `--blog-color-${name}: ${value};`)
+  .join(' ');
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={site.locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{title ? `${title} · ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <style is:inline set:html={`:root { ${themeVariables} }`}></style>
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#content">
+      {site.text.skipToContent}
+    </a>
+    <Header site={site} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer site={site} />
   </body>
 </html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding-inline: 1rem;
+    background: var(--blog-color-background);
+    color: var(--blog-color-text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+  }
+
+  a {
+    color: var(--blog-color-accent);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  pre {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+</style>
+
+<style>
+  .skip-link:not(:focus) {
+    position: absolute;
+    left: -100vw;
+  }
+</style>

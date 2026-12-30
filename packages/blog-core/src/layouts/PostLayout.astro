@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import TagList from '../components/TagList.astro';
+import type { PostData } from '../content/post-schema.ts';
+import { formatDate } from '../i18n/format-date.ts';
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  site: LocalizedSite;
+  post: PostData;
+}
+
+const { site, post } = Astro.props;
+---
+
+<BaseLayout site={site} title={post.title} description={post.description}>
+  <article>
+    <header>
+      <h1>{post.title}</h1>
+      <p>
+        {site.text.publishedOn}{' '}
+        <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate, site.locale)}</time>
+        {post.updatedDate && (
+          <>
+            {' '}
+            · {site.text.updatedOn}{' '}
+            <time datetime={post.updatedDate.toISOString()}>
+              {formatDate(post.updatedDate, site.locale)}
+            </time>
+          </>
+        )}
+      </p>
+      <TagList site={site} tags={post.tags} />
+    </header>
+    {post.cover && <Image src={post.cover.src} alt={post.cover.alt} priority />}
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  header {
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--blog-color-muted);
+  }
+</style>

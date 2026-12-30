@@ -1,0 +1,33 @@
+---
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+import { tagPath } from '../routing/paths.ts';
+
+interface Props {
+  site: LocalizedSite;
+  tags: readonly string[];
+}
+
+const { site, tags } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul aria-label={site.text.tags}>
+    {tags.map((tag) => (
+      <li>
+        <a href={tagPath(site.locale, tag)}>#{tag}</a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    font-size: 0.9rem;
+    list-style: none;
+  }
+</style>

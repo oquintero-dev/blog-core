@@ -1,2 +1,2 @@
 export { definePostsCollection } from './posts-collection.ts';
-export { createPostSchema } from './post-schema.ts';
+export { createPostSchema, type PostData } from './post-schema.ts';

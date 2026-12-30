@@ -1,0 +1,43 @@
+---
+import type { PostData } from '../content/post-schema.ts';
+import { formatDate } from '../i18n/format-date.ts';
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+import TagList from './TagList.astro';
+
+interface Props {
+  site: LocalizedSite;
+  post: PostData;
+  href: string;
+}
+
+const { site, post, href } = Astro.props;
+---
+
+<article>
+  <h2>
+    <a href={href}>{post.title}</a>
+  </h2>
+  <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate, site.locale)}</time>
+  <p>{post.description}</p>
+  <TagList site={site} tags={post.tags} />
+</article>
+
+<style>
+  article {
+    padding-block: 1.5rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  time {
+    color: var(--blog-color-muted);
+    font-size: 0.9rem;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+</style>

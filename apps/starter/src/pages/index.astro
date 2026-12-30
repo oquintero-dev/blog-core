@@ -1,22 +1,20 @@
 ---
+import { localizeSite, postPath } from '@oquintero-dev/blog-core';
+import PostCard from '@oquintero-dev/blog-core/components/PostCard.astro';
 import BaseLayout from '@oquintero-dev/blog-core/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import siteConfig from '../../site.config.ts';
 
 // Temporary page: the core will generate the real ones.
-const posts = await getCollection('posts');
+const locale = siteConfig.defaultLocale;
+const site = localizeSite(siteConfig, locale);
+const posts = await getCollection('posts', ({ id }) => id.startsWith(`${locale}/`));
 ---
 
-<BaseLayout title={siteConfig.name} lang={siteConfig.defaultLocale}>
-  <main>
-    <h1>{siteConfig.name}</h1>
-    <p>{siteConfig.description[siteConfig.defaultLocale]}</p>
-    <ul>
-      {posts.map(({ id, data }) => (
-        <li>
-          {id}: {data.title} ({data.pubDate.toISOString().slice(0, 10)})
-        </li>
-      ))}
-    </ul>
-  </main>
+<BaseLayout site={site}>
+  <h1>{site.name}</h1>
+  <p>{site.description}</p>
+  {posts.map(({ id, data }) => (
+    <PostCard site={site} post={data} href={postPath(locale, id.slice(locale.length + 1))} />
+  ))}
 </BaseLayout>

@@ -4,9 +4,10 @@ import type { Locale } from './locales.ts';
 export interface UiText {
   allPosts: string;
   tags: string;
-  readMore: string;
   publishedOn: string;
   updatedOn: string;
+  mainNavigation: string;
+  pagination: string;
   previousPage: string;
   nextPage: string;
   changeLanguage: string;
@@ -20,9 +21,10 @@ export const defaultUiText: Record<Locale, UiText> = {
   es: {
     allPosts: 'Todos los posts',
     tags: 'Etiquetas',
-    readMore: 'Leer más',
     publishedOn: 'Publicado el',
     updatedOn: 'Actualizado el',
+    mainNavigation: 'Navegación principal',
+    pagination: 'Paginación',
     previousPage: 'Página anterior',
     nextPage: 'Página siguiente',
     changeLanguage: 'Cambiar idioma',
@@ -34,9 +36,10 @@ export const defaultUiText: Record<Locale, UiText> = {
   en: {
     allPosts: 'All posts',
     tags: 'Tags',
-    readMore: 'Read more',
     publishedOn: 'Published on',
     updatedOn: 'Updated on',
+    mainNavigation: 'Main navigation',
+    pagination: 'Pagination',
     previousPage: 'Previous page',
     nextPage: 'Next page',
     changeLanguage: 'Change language',

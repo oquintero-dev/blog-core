@@ -1,0 +1,63 @@
+---
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+
+interface Props {
+  site: LocalizedSite;
+}
+
+const { site } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<header>
+  <a class="brand" href={site.homeHref}>
+    {site.logo && <img src={site.logo.src} alt={site.logo.alt} height="32" />}
+    <span>{site.name}</span>
+  </a>
+  {site.navigation.length > 0 && (
+    <nav aria-label={site.text.mainNavigation}>
+      <ul>
+        {site.navigation.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--blog-color-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [aria-current='page'] {
+    font-weight: 700;
+  }
+</style>

@@ -18,3 +18,5 @@ export const createPostSchema = ({ image }: SchemaContext) =>
     draft: z.boolean().default(false),
     cover: z.strictObject({ src: image(), alt: z.string() }).optional(),
   });
+
+export type PostData = z.output<ReturnType<typeof createPostSchema>>;

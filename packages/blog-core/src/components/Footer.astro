@@ -1,0 +1,54 @@
+---
+import type { LocalizedSite } from '../i18n/localize-site.ts';
+
+interface Props {
+  site: LocalizedSite;
+}
+
+const { site } = Astro.props;
+const { author, social } = site;
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <p>
+    © {year} {author.url ? <a href={author.url}>{author.name}</a> : author.name}
+  </p>
+  {social.length > 0 && (
+    <ul>
+      {social.map(({ label, url }) => (
+        <li>
+          <a href={url} rel="me">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-block: 1.5rem;
+    color: var(--blog-color-muted);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
