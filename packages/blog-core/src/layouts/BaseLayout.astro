@@ -21,6 +21,8 @@ interface Props {
   image?: SocialImage | undefined;
   /** Keeps the page out of search engines. */
   noindex?: boolean;
+  /** Uses the width of the bar, for grids. By default the width is the one for reading. */
+  wide?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   article,
   image,
   noindex = false,
+  wide = false,
 } = Astro.props;
 ---
 
@@ -57,7 +60,7 @@ const {
       {site.text.skipToContent}
     </a>
     <Header site={site} alternates={alternates} />
-    <main id="content">
+    <main id="content" class:list={{ wide }}>
       <slot />
     </main>
     <Footer site={site} />
@@ -109,6 +112,14 @@ const {
   h2,
   h3 {
     line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin-top: 0;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    line-height: 1.15;
   }
 
   a {
@@ -146,6 +157,10 @@ const {
     width: 100%;
     max-width: calc(var(--blog-width-text) + 2 * var(--blog-gutter));
     margin-inline: auto;
-    padding: 2rem var(--blog-gutter) 4rem;
+    padding: clamp(2rem, 6vw, 3.5rem) var(--blog-gutter) 4rem;
+  }
+
+  .wide {
+    max-width: calc(var(--blog-width-page) + 2 * var(--blog-gutter));
   }
 </style>

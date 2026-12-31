@@ -33,8 +33,9 @@ const { site, page } = Astro.props;
   nav {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
+    align-items: center;
     gap: 1rem;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
 
   span {
@@ -42,8 +43,22 @@ const { site, page } = Astro.props;
     color: var(--blog-color-muted);
   }
 
+  a {
+    justify-self: start;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--blog-color-border);
+    border-radius: var(--blog-radius);
+    color: var(--blog-color-text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-color: var(--blog-color-accent);
+    color: var(--blog-color-accent);
+  }
+
   .next {
     grid-column: 3;
-    text-align: end;
+    justify-self: end;
   }
 </style>

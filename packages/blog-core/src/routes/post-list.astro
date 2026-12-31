@@ -25,7 +25,7 @@ const site = localizeSite(config, locale);
 const alternates = page.currentPage === 1 ? alternatesFor(config.locales, '/posts') : {};
 ---
 
-<BaseLayout site={site} title={site.text.allPosts} alternates={alternates}>
+<BaseLayout site={site} title={site.text.allPosts} alternates={alternates} wide>
   <h1>{site.text.allPosts}</h1>
   <PostList site={site} posts={page.data} />
   <Pagination site={site} page={page} />

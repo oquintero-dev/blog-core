@@ -6,12 +6,27 @@ import PostCard from './PostCard.astro';
 interface Props {
   site: LocalizedSite;
   posts: readonly Post[];
+  /** Level of the title of each post. Default: h2. */
+  heading?: 'h2' | 'h3';
 }
 
-const { site, posts } = Astro.props;
+const { site, posts, heading = 'h2' } = Astro.props;
 ---
 
-{posts.map((post) => (
-  <PostCard site={site} post={post.data} href={post.href} />
-))}
-{posts.length === 0 && <p>{site.text.noPosts}</p>}
+{posts.length > 0 ? (
+  <div class="posts">
+    {posts.map((post) => (
+      <PostCard site={site} post={post.data} href={post.href} heading={heading} />
+    ))}
+  </div>
+) : (
+  <p>{site.text.noPosts}</p>
+)}
+
+<style>
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: 1.5rem;
+  }
+</style>

@@ -14,13 +14,49 @@ const site = localizeSite(config, locale);
 const tags = await getTagsIn(locale);
 ---
 
-<BaseLayout site={site} title={site.text.tags} alternates={alternatesFor(config.locales, '/tags')}>
+<BaseLayout
+  site={site}
+  title={site.text.tags}
+  alternates={alternatesFor(config.locales, '/tags')}
+  wide
+>
   <h1>{site.text.tags}</h1>
   <ul>
     {tags.map(({ label, posts }) => (
       <li>
-        <a href={tagPath(locale, label)}>{label}</a> ({posts.length})
+        <a href={tagPath(locale, label)}>
+          {label} <span>({posts.length})</span>
+        </a>
       </li>
     ))}
   </ul>
 </BaseLayout>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--blog-color-border);
+    border-radius: var(--blog-radius);
+    color: var(--blog-color-text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-color: var(--blog-color-accent);
+    color: var(--blog-color-accent);
+  }
+
+  span {
+    color: var(--blog-color-muted);
+  }
+</style>

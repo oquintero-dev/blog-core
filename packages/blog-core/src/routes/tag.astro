@@ -34,7 +34,12 @@ const { locale, label, alternates, page } = Astro.props;
 const site = localizeSite(config, locale);
 ---
 
-<BaseLayout site={site} title={`#${label}`} alternates={page.currentPage === 1 ? alternates : {}}>
+<BaseLayout
+  site={site}
+  title={`#${label}`}
+  alternates={page.currentPage === 1 ? alternates : {}}
+  wide
+>
   <h1>#{label}</h1>
   <PostList site={site} posts={page.data} />
   <Pagination site={site} page={page} />

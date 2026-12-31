@@ -16,14 +16,37 @@ const posts = await getPostsIn(locale);
 const latest = posts.slice(0, config.postsPerPage);
 ---
 
-<BaseLayout site={site} alternates={alternatesFor(config.locales, '/')}>
-  <h1>{site.name}</h1>
-  <p>{site.description}</p>
+<BaseLayout site={site} alternates={alternatesFor(config.locales, '/')} wide>
+  <div class="intro">
+    <h1>{site.name}</h1>
+    <p>{site.description}</p>
+  </div>
   <h2>{site.text.latestPosts}</h2>
-  <PostList site={site} posts={latest} />
+  <PostList site={site} posts={latest} heading="h3" />
   {posts.length > latest.length && (
-    <p>
+    <p class="more">
       <a href={localizedPath(locale, '/posts')}>{site.text.allPosts} →</a>
     </p>
   )}
 </BaseLayout>
+
+<style>
+  .intro {
+    margin-bottom: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  .intro h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .intro p {
+    max-width: var(--blog-width-text);
+    margin: 0;
+    color: var(--blog-color-muted);
+    font-size: 1.2rem;
+  }
+
+  .more {
+    margin-top: 2rem;
+  }
+</style>

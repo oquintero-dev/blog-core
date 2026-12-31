@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { PostData } from '../content/post-schema.ts';
 import { formatDate } from '../i18n/format-date.ts';
 import type { LocalizedSite } from '../i18n/localize-site.ts';
@@ -8,36 +9,104 @@ interface Props {
   site: LocalizedSite;
   post: PostData;
   href: string;
+  /** Level of the title in the outline of the page. Default: h2. */
+  heading?: 'h2' | 'h3';
 }
 
-const { site, post, href } = Astro.props;
+const { site, post, href, heading: Heading = 'h2' } = Astro.props;
+const { cover } = post;
 ---
 
 <article>
-  <h2>
-    <a href={href}>{post.title}</a>
-  </h2>
-  <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate, site.locale)}</time>
-  <p>{post.description}</p>
-  <TagList site={site} tags={post.tags} />
+  {cover ? (
+    // Decorative here: the title next to it already names the post.
+    <Image class="cover" src={cover.src} alt="" width={Math.min(cover.src.width, 800)} />
+  ) : (
+    <div class="cover" aria-hidden="true" />
+  )}
+  <div class="body">
+    <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate, site.locale)}</time>
+    <Heading class="title">
+      <a href={href}>{post.title}</a>
+    </Heading>
+    <p>{post.description}</p>
+    <TagList site={site} tags={post.tags} />
+  </div>
 </article>
 
 <style>
   article {
-    padding-block: 1.5rem;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--blog-color-border);
+    border-radius: calc(2 * var(--blog-radius));
+    transition: border-color 0.15s;
   }
 
-  h2 {
-    margin: 0;
-    font-size: 1.4rem;
+  article:hover {
+    border-color: var(--blog-color-accent);
+  }
+
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* Without an image, a soft pattern in the site's color keeps the grid even. */
+  div.cover {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--blog-color-accent) 22%, var(--blog-color-background)),
+      color-mix(in srgb, var(--blog-color-accent) 6%, var(--blog-color-background))
+    );
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
   }
 
   time {
     color: var(--blog-color-muted);
-    font-size: 0.9rem;
+    font-size: var(--blog-font-size-small);
+  }
+
+  .title {
+    margin: 0.25rem 0 0;
+    font-size: 1.25rem;
+  }
+
+  .title a {
+    color: var(--blog-color-text);
+    text-decoration: none;
+  }
+
+  article:hover .title a {
+    color: var(--blog-color-accent);
+  }
+
+  /* The link of the title covers the whole card. */
+  .title a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
   }
 
   p {
-    margin: 0.5rem 0 0;
+    margin: 0.5rem 0 1rem;
+    color: var(--blog-color-muted);
+  }
+
+  /* Above the link of the title, so that each tag can still be clicked. */
+  .body :global(.tags) {
+    position: relative;
+    margin-top: auto;
   }
 </style>
