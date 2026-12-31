@@ -1,8 +1,19 @@
 {
   "name": "@oquintero-dev/blog-core",
   "version": "0.0.0",
-  "private": true,
+  "description": "Reusable blog engine for Astro: pages, i18n, SEO, RSS and dark mode",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oquintero-dev/blog-core.git",
+    "directory": "packages/blog-core"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./content": "./src/content/index.ts",
