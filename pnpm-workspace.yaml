@@ -13,3 +13,8 @@ catalog:
   react-dom: ^19.3.0
   # astro check and typescript-eslint do not support TypeScript 7 yet.
   typescript: ~6.0.0
+
+# Install scripts of wrangler's dependencies: it works without them.
+allowBuilds:
+  esbuild: false
+  workerd: false
