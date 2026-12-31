@@ -12,7 +12,7 @@ export default defineBlogConfig({
   logo: { src: '/logo.svg', alt: '' },
   colors: { accent: '#0f766e' },
   darkColors: { accent: '#5eead4' },
-  analytics: { provider: 'none' },
+  analytics: { provider: 'cloudflare', token: '6b519cf35f1c4297b4c906e336a400aa' },
   uiText: {
     es: { latestPosts: 'Lo más reciente' },
     en: { latestPosts: 'Fresh posts' },
