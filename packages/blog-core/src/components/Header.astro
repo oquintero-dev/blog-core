@@ -1,6 +1,7 @@
 ---
 import type { Alternates } from '../i18n/alternates.ts';
 import type { LocalizedSite } from '../i18n/localize-site.ts';
+import { currentState } from '../routing/paths.ts';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeToggle from './ThemeToggle.tsx';
 
@@ -11,67 +12,189 @@ interface Props {
 
 const { site, alternates = {} } = Astro.props;
 const currentPath = Astro.url.pathname;
+const hasMenu = site.navigation.length > 0;
 ---
 
 <header>
-  <a class="brand" href={site.homeHref}>
-    {site.logo && <img src={site.logo.src} alt={site.logo.alt} height="32" />}
-    <span>{site.name}</span>
-  </a>
-  {site.navigation.length > 0 && (
-    <nav aria-label={site.text.mainNavigation}>
-      <ul>
-        {site.navigation.map(({ label, href }) => (
-          <li>
-            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )}
-  <div class="tools">
-    <LanguageSwitcher site={site} alternates={alternates} />
-    <ThemeToggle label={site.text.darkMode} client:idle />
+  <div class="bar">
+    <a class="brand" href={site.homeHref}>
+      {site.logo && <img src={site.logo.src} alt={site.logo.alt} height="32" />}
+      <span>{site.name}</span>
+    </a>
+    {hasMenu && (
+      <nav id="main-menu" popover aria-label={site.text.mainNavigation}>
+        <ul>
+          {site.navigation.map(({ label, href }) => (
+            <li>
+              <a href={href} aria-current={currentState(currentPath, href, site.homeHref)}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <div class="tools">
+      <LanguageSwitcher site={site} alternates={alternates} />
+      <ThemeToggle label={site.text.darkMode} client:idle />
+      {hasMenu && (
+        <button
+          type="button"
+          class="menu-button"
+          popovertarget="main-menu"
+          aria-label={site.text.menu}
+          title={site.text.menu}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      )}
+    </div>
   </div>
 </header>
 
 <style>
   header {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    border-bottom: 1px solid var(--blog-color-border);
+    background: var(--blog-color-background);
+  }
+
+  .bar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    padding-block: 1.5rem;
+    max-width: calc(var(--blog-width-page) + 2 * var(--blog-gutter));
+    height: var(--blog-header-height);
+    margin-inline: auto;
+    padding-inline: var(--blog-gutter);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
+    min-width: 0;
     color: var(--blog-color-text);
+    font-size: 1.1rem;
     font-weight: 700;
+    letter-spacing: -0.01em;
     text-decoration: none;
+  }
+
+  .brand img {
+    flex-shrink: 0;
+  }
+
+  /* A long name is cut instead of pushing the buttons out of the screen. */
+  .brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .tools {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  /* The theme button is a React component, so its class needs :global(). */
+  .tools :global(:is(.theme-toggle, .menu-button)) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--blog-radius);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .tools :global(:is(.theme-toggle, .menu-button):hover) {
+    background: var(--blog-color-surface);
   }
 
   ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  [aria-current='page'] {
-    font-weight: 700;
+  li a {
+    display: block;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--blog-radius);
+    color: var(--blog-color-muted);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: var(--blog-color-surface);
+    color: var(--blog-color-text);
+  }
+
+  li a[aria-current] {
+    color: var(--blog-color-accent);
+    font-weight: 600;
+  }
+
+  /* Wide screens: the menu is always visible inside the bar. */
+  @media (min-width: 40rem) {
+    nav {
+      display: block;
+      position: static;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    .tools .menu-button {
+      display: none;
+    }
+  }
+
+  /* Small screens: the browser opens and closes it as a popover, without JavaScript. */
+  @media (max-width: 39.99rem) {
+    nav {
+      inset: var(--blog-header-height) 0 auto;
+      width: 100%;
+      margin: 0;
+      padding: 0.5rem var(--blog-gutter) 1rem;
+      border: 0;
+      border-bottom: 1px solid var(--blog-color-border);
+      background: var(--blog-color-background);
+      color: inherit;
+    }
+
+    nav::backdrop {
+      top: var(--blog-header-height);
+      background: rgb(0 0 0 / 40%);
+    }
+
+    ul {
+      flex-direction: column;
+    }
+
+    li a {
+      padding-block: 0.75rem;
+      font-size: 1.1rem;
+    }
   }
 </style>

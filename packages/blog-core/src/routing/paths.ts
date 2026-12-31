@@ -24,3 +24,17 @@ export function slugify(text: string): string {
     .replace(/[^\p{Letter}\p{Number}]+/gu, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+/**
+ * Value of `aria-current` for a navigation link: "page" on the linked page
+ * itself and "true" on the pages below it, e.g. a post inside "/posts".
+ */
+export function currentState(
+  currentPath: string,
+  href: string,
+  homeHref: string,
+): 'page' | 'true' | undefined {
+  if (currentPath === href) return 'page';
+  // Every page is below the home page: marking it everywhere would say nothing.
+  return href !== homeHref && currentPath.startsWith(href) ? 'true' : undefined;
+}

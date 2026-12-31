@@ -16,10 +16,18 @@ const { site, alternates } = Astro.props;
       {site.languages.map(({ locale, name, homeHref }) => (
         <li>
           {locale === site.locale ? (
-            <span aria-current="true">{name}</span>
+            <span aria-current="true" aria-label={name} title={name}>
+              {locale.toUpperCase()}
+            </span>
           ) : (
-            <a href={alternates[locale] ?? homeHref} lang={locale} hreflang={locale}>
-              {name}
+            <a
+              href={alternates[locale] ?? homeHref}
+              lang={locale}
+              hreflang={locale}
+              aria-label={name}
+              title={name}
+            >
+              {locale.toUpperCase()}
             </a>
           )}
         </li>
@@ -31,14 +39,27 @@ const { site, alternates } = Astro.props;
 <style>
   ul {
     display: flex;
-    gap: 0.75rem;
     margin: 0;
     padding: 0;
-    font-size: 0.9rem;
+    font-size: var(--blog-font-size-small);
     list-style: none;
   }
 
-  span {
+  :is(a, span) {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    border-radius: var(--blog-radius);
     color: var(--blog-color-muted);
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--blog-color-surface);
+    color: var(--blog-color-text);
+  }
+
+  span {
+    color: var(--blog-color-text);
+    font-weight: 600;
   }
 </style>

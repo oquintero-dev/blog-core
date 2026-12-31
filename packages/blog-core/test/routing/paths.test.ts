@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { feedPath, localizedPath, postPath, slugify, tagPath } from '../../src/routing/paths.ts';
+import {
+  currentState,
+  feedPath,
+  localizedPath,
+  postPath,
+  slugify,
+  tagPath,
+} from '../../src/routing/paths.ts';
 
 describe('slugify', () => {
   it.each([
@@ -30,5 +37,17 @@ describe('localized paths', () => {
     expect(postPath('es', 'hola-mundo')).toBe('/es/posts/hola-mundo/');
     expect(tagPath('es', 'Guías')).toBe('/es/tags/guias/');
     expect(feedPath('en')).toBe('/en/rss.xml');
+  });
+});
+
+describe('currentState', () => {
+  it.each([
+    ['the linked page', '/es/posts/', '/es/posts/', 'page'],
+    ['a page below it', '/es/posts/hola-mundo/', '/es/posts/', 'true'],
+    ['another section', '/es/tags/', '/es/posts/', undefined],
+    ['the home page itself', '/es/', '/es/', 'page'],
+    ['the home link on other pages', '/es/posts/', '/es/', undefined],
+  ])('marks %s', (_case, currentPath, href, expected) => {
+    expect(currentState(currentPath, href, '/es/')).toBe(expected);
   });
 });

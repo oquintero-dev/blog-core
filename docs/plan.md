@@ -147,6 +147,14 @@ Objetivo: el starter publicado en `*.workers.dev` con su primer post, consumiend
 - [ ] **Tú:** conectar el repo a Cloudflare Workers (directorio `apps/starter`, comandos de build y deploy que te indique el agente) y activar Cloudflare Web Analytics, que es gratis y no usa cookies.
 - [ ] **Agente:** documentar en `docs/deploy.md` cómo funciona el deploy y cómo crear un blog nuevo desde el starter.
 
+**Paso 1.7: Diseño base del core**
+
+Diseño minimalista que heredan todos los sitios. CSS propio con variables, sin Tailwind, para no imponer esa herramienta a cada sitio.
+
+- [ ] **Agente:** variables de diseño, barra de navegación con menú móvil y pie de página.
+- [ ] **Agente:** portada, tarjetas de post, página de post y paginación.
+- [ ] **Tú:** revisar el diseño en computadora y celular, en claro y oscuro, y aprobar el release `0.2.0`.
+
 **Listo cuando**
 
 - [ ] El demo está en línea en `*.workers.dev` con tu primer post.

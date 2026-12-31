@@ -11,36 +11,52 @@ const year = new Date().getFullYear();
 ---
 
 <footer>
-  <p>
-    © {year} {author.url ? <a href={author.url}>{author.name}</a> : author.name}
-  </p>
-  {social.length > 0 && (
-    <ul>
-      {social.map(({ label, url }) => (
-        <li>
-          <a href={url} rel="me">
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )}
+  <div>
+    <p>
+      © {year} {author.url ? <a href={author.url}>{author.name}</a> : author.name}
+    </p>
+    {social.length > 0 && (
+      <ul>
+        {social.map(({ label, url }) => (
+          <li>
+            <a href={url} rel="me">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
 </footer>
 
 <style>
   footer {
+    border-top: 1px solid var(--blog-color-border);
+    color: var(--blog-color-muted);
+    font-size: var(--blog-font-size-small);
+  }
+
+  div {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 4rem;
-    padding-block: 1.5rem;
-    color: var(--blog-color-muted);
+    max-width: calc(var(--blog-width-page) + 2 * var(--blog-gutter));
+    margin-inline: auto;
+    padding: 1.5rem var(--blog-gutter);
   }
 
   p {
     margin: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:hover {
+    color: var(--blog-color-text);
   }
 
   ul {

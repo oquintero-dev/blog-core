@@ -9,6 +9,7 @@ export interface UiText {
   publishedOn: string;
   updatedOn: string;
   mainNavigation: string;
+  menu: string;
   pagination: string;
   previousPage: string;
   nextPage: string;
@@ -29,6 +30,7 @@ export const defaultUiText: Record<Locale, UiText> = {
     publishedOn: 'Publicado el',
     updatedOn: 'Actualizado el',
     mainNavigation: 'Navegación principal',
+    menu: 'Menú',
     pagination: 'Paginación',
     previousPage: 'Página anterior',
     nextPage: 'Página siguiente',
@@ -47,6 +49,7 @@ export const defaultUiText: Record<Locale, UiText> = {
     publishedOn: 'Published on',
     updatedOn: 'Updated on',
     mainNavigation: 'Main navigation',
+    menu: 'Menu',
     pagination: 'Pagination',
     previousPage: 'Previous page',
     nextPage: 'Next page',
