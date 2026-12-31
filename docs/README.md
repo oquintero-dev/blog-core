@@ -7,6 +7,7 @@ Plataforma de blogs reutilizable: un paquete `@oquintero-dev/blog-core` y un `st
 | Ruta | Contenido |
 | --- | --- |
 | [`plan.md`](./plan.md) | Plan completo: fases, pasos, roles y anexos. Es la fuente de verdad. |
+| [`deploy.md`](./deploy.md) | Cómo se publica el demo y cómo crear un blog nuevo desde el starter. |
 | `labs/` | (Fase 2) Comparación de los laboratorios en DigitalOcean, Lightsail y EC2. |
 | `proyecto.md` / `cv.md` | (Fases 3 y 4) Respuestas de las entrevistas de cada sitio. |
 
@@ -25,7 +26,7 @@ Todo sale del starter: el repo `blog-core` contiene el core y el starter; cada s
 - **Framework:** Astro + TypeScript estricto, islas de React solo donde haga falta.
 - **Contenido:** Markdown/MDX con content collections y Zod; i18n español/inglés desde el core.
 - **Datos:** PostgreSQL 17 + Drizzle ORM detrás de puertos (arquitectura hexagonal).
-- **Hosting:** Cloudflare Pages para lo estático; VPS en VPSDime con Docker Compose + Caddy para lo dinámico.
+- **Hosting:** Cloudflare Workers para lo estático; VPS en VPSDime con Docker Compose + Caddy para lo dinámico.
 - **CI/CD:** GitHub Actions + GitHub Container Registry. Changesets para versionar el core; Renovate en los consumidores.
 - **Backups:** `pg_dump` diario a Cloudflare R2.
 
@@ -34,7 +35,7 @@ Todo sale del starter: el repo `blog-core` contiene el core y el starter; cada s
 | Fase | Horas | Hito al cerrar |
 | --- | --- | --- |
 | 0 · Preparación | 3–4 h | Entorno listo y repo con reglas para agentes (`AGENTS.md`) |
-| 1 · Core + starter | 20–25 h | Demo bilingüe en `*.pages.dev` y core `0.1.0` publicado |
+| 1 · Core + starter | 20–25 h | Demo bilingüe en `*.workers.dev` y core `0.1.0` publicado |
 | 2 · VPS + feature | 30–40 h | Starter en el VPS con comentarios, backups probados y 3 labs documentados |
 | 3 · Proyecto principal | 20–25 h | Proyecto en línea y primera actualización del core por Renovate |
 | 4 · CV | 12–16 h | CV en línea con PDF, contacto y los posts de bitácora mudados |

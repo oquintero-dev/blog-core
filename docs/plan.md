@@ -46,7 +46,7 @@ Todo sale del starter: el repo 1 contiene el core y el starter, y cada sitio rea
 | Framework | Astro + TypeScript, islas de React solo donde haga falta |
 | Contenido | Markdown/MDX con content collections y esquema Zod; i18n español/inglés desde el core |
 | Datos | PostgreSQL 17 + Drizzle ORM, detrás de puertos (hexagonal) |
-| Hosting estático | Cloudflare Pages (subdominio `*.pages.dev`) |
+| Hosting estático | Cloudflare Workers, solo archivos estáticos (subdominio `*.workers.dev`) |
 | Servidor | VPS en VPSDime con Docker Compose + Caddy |
 | Práctica cloud | DigitalOcean, AWS Lightsail y AWS EC2 (despliegues básicos del starter) |
 | CI/CD | GitHub Actions + GitHub Container Registry |
@@ -72,7 +72,7 @@ Con menos de 5 horas por semana, las fases 0 a 4 toman unos 6 meses: el demo sal
 | Fase | Horas estimadas | Hito al cerrar |
 | --- | --- | --- |
 | 0 · Preparación | 3–4 h | Entorno listo y repo con `CLAUDE.md` |
-| 1 · Core + starter | 20–25 h | Demo bilingüe en `*.pages.dev` y core `0.1.0` publicado |
+| 1 · Core + starter | 20–25 h | Demo bilingüe en `*.workers.dev` y core `0.1.0` publicado |
 | 2 · VPS + feature | 30–40 h | Starter en el VPS con comentarios, backups probados y 3 labs documentados |
 | 3 · Proyecto principal | 20–25 h | Proyecto en línea y primera actualización del core por Renovate |
 | 4 · CV | 12–16 h | CV en línea con PDF, contacto y los posts de bitácora mudados |
@@ -88,7 +88,7 @@ Objetivo: tener cuentas, herramientas y el repo vacío listos para que el agente
 
 - [ ] Instalar Node.js LTS, pnpm (`corepack enable`), Git, Docker Desktop y VS Code (o tu IDE).
 - [ ] Instalar Claude Code y abrirlo en una carpeta de trabajo, por ejemplo `~/dev/blog-platform`.
-- [ ] Crear cuenta de Cloudflare (Pages y R2 se usan después).
+- [ ] Crear cuenta de Cloudflare (Workers y R2 se usan después).
 - [ ] Crear el repo vacío `blog-core` en GitHub y clonarlo.
 - [ ] Generar un par de llaves SSH dedicado para servidores (`ssh-keygen -t ed25519 -C "vps"`), si no tienes uno.
 - [ ] Decidir el scope del paquete npm: `@oquintero-dev`.
@@ -107,7 +107,7 @@ Objetivo: tener cuentas, herramientas y el repo vacío listos para que el agente
 
 ## Fase 1: Core + starter estático y publicar el demo
 
-Objetivo: el starter publicado en `*.pages.dev` con su primer post, consumiendo `blog-core` dentro del monorepo, y el pipeline de publicación del paquete listo. Sin base de datos.
+Objetivo: el starter publicado en `*.workers.dev` con su primer post, consumiendo `blog-core` dentro del monorepo, y el pipeline de publicación del paquete listo. Sin base de datos.
 
 **Lo que aprendes:** Astro, content collections, islas, monorepos con pnpm workspaces, diseño de un paquete reutilizable y Changesets.
 
@@ -144,12 +144,12 @@ Objetivo: el starter publicado en `*.pages.dev` con su primer post, consumiendo 
 
 **Paso 1.6: Deploy del demo**
 
-- [ ] **Tú:** conectar el repo a Cloudflare Pages (directorio `apps/starter`, comando de build y salida que te indique el agente) y activar Cloudflare Web Analytics, que es gratis y no usa cookies.
+- [ ] **Tú:** conectar el repo a Cloudflare Workers (directorio `apps/starter`, comandos de build y deploy que te indique el agente) y activar Cloudflare Web Analytics, que es gratis y no usa cookies.
 - [ ] **Agente:** documentar en `docs/deploy.md` cómo funciona el deploy y cómo crear un blog nuevo desde el starter.
 
 **Listo cuando**
 
-- [ ] El demo está en línea en `*.pages.dev` con tu primer post.
+- [ ] El demo está en línea en `*.workers.dev` con tu primer post.
 - [ ] `@oquintero-dev/blog-core@0.1.0` aparece en GitHub Packages.
 - [ ] El CI corre en cada PR.
 
